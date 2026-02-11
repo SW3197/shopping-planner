@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plannification des repas à la semaine</title>
+  <style>
+    body{
+        background-color: #f2f2f2;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 2px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+      text-align: center;
+    }
+    input{
+        padding: 8px;
+        width: 70%;
+        margin-bottom: 10px;
+    }
+    .edit{
+      margin-top: 14px;
+      background: #f7f7f7;
+      border-radius: 12px;
+      padding: 12px;
+      display: none; /* caché par défaut */
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+    <div class="grid">
+        <a class="card">
+            <h1>Menus de la semaine</h1>
+            <label>
+              Lundi midi
+              <input id="menuLunMidi" type="text">
+            </label>
+
+            <label>
+              Lundi soir
+              <input id="menuLunSoir" type="text">
+            </label>
+
+            <label>
+              Marid midi
+              <input id="menuMarMidi" type="text">
+            </label>
+            
+            <label>
+              Mardi soir
+              <input id="menuMarSoir" type="text">
+            </label>
+
+            <label>
+              Mercredi midi
+              <input id="menuMerMidi" type="text">
+            </label>
+            
+            <label>
+              Mercredi soir
+              <input id="menuMerSoir" type="text">
+            </label>
+
+            <label>
+              Jeudi midi
+              <input id="menuJeuMidi" type="text">
+            </label>
+            
+            <label>
+              Jeudi soir
+              <input id="menuJeuSoir" type="text">
+            </label>
+
+            <label>
+              Vendredi midi
+              <input id="menuVenMidi" type="text">
+            </label>
+            
+            <label>
+              Vendredi soir
+              <input id="menuVenSoir" type="text">
+            </label>
+
+            <label>
+              Samedi midi
+              <input id="menuSamMidi" type="text">
+            </label>
+            
+            <label>
+              Samedi soir
+              <input id="menuSamSoir" type="text">
+            </label>
+
+            <label>
+              Dimanche midi
+              <input id="menuDimMidi" type="text">
+            </label>
+            
+            <label>
+              Dimanche soir
+              <input id="menuDimSoir" type="text">
+            </label>
+
+        </a>
+        <a class="card">
+            <h1>Liste de courses</h1>
+        </a>
+    </div>
+</body>
