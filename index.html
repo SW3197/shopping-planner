@@ -56,14 +56,6 @@
         margin-bottom: 10px;
         align-items: center;
     }
-    .edit{
-      margin-top: 14px;
-      background: #f7f7f7;
-      border-radius: 12px;
-      padding: 12px;
-      display: none; /* caché par défaut */
-      text-align: left;
-    }
     label{
       display: block;
       padding: 12px;
@@ -145,107 +137,120 @@
   </style>
 </head>
 <body>
-    <div class="grid">
-        <a class="card">
-            <h1>Menus de la semaine</h1>
-            <div class="editMenu" id="editMenu">
-              <label>
-                Lundi
-                <input id="monLunInput" type="text" placeholder="Lundi midi">
-                <input id="monDinInput" type="text" placeholder="Lundi soir">
-              </label>
+  <div class="grid">
+    <div class="card">
+      <h1>Menus de la semaine</h1>
+      <div class="editMenu" id="editMenu">
+        <label>
+          Lundi
+          <input id="monLunInput" type="text" placeholder="Lundi midi">
+          <input id="monDinInput" type="text" placeholder="Lundi soir">
+        </label>
 
-              <label>
-                Mardi
-                <input id="tueLunInput" type="text" placeholder="Mardi midi">
-                <input id="tueDinInput" type="text" placeholder="Mardi soir">
-              </label>
+        <label>
+          Mardi
+          <input id="tueLunInput" type="text" placeholder="Mardi midi">
+          <input id="tueDinInput" type="text" placeholder="Mardi soir">
+        </label>
 
-              <label>
-                Mercredi
-                <input id="wedLunInput" type="text" placeholder="Mercredi midi">
-                <input id="wedDinInput" type="text" placeholder="Mercredi soir">
-              </label>
+        <label>
+          Mercredi
+          <input id="wedLunInput" type="text" placeholder="Mercredi midi">
+          <input id="wedDinInput" type="text" placeholder="Mercredi soir">
+        </label>
 
-              <label>
-                Jeudi
-                <input id="thuLunInput" type="text" placeholder="Jeudi midi">
-                <input id="thuDinInput" type="text" placeholder="Jeudi soir">
-              </label>
+        <label>
+          Jeudi
+          <input id="thuLunInput" type="text" placeholder="Jeudi midi">
+          <input id="thuDinInput" type="text" placeholder="Jeudi soir">
+        </label>
 
-              <label>
-                Vendredi
-                <input id="friLunInput" type="text" placeholder="Vendredi midi">
-                <input id="friDinInput" type="text" placeholder="Vendredi soir">
-              </label>
+        <label>
+          Vendredi
+          <input id="friLunInput" type="text" placeholder="Vendredi midi">
+          <input id="friDinInput" type="text" placeholder="Vendredi soir">
+        </label>
 
-              <label>
-                Samedi
-                <input id="satLunInput" type="text" placeholder="Samedi midi">
-                <input id="satDinInput" type="text" placeholder="Samedi soir">
-              </label>
+        <label>
+          Samedi
+          <input id="satLunInput" type="text" placeholder="Samedi midi">
+          <input id="satDinInput" type="text" placeholder="Samedi soir">
+        </label>
 
-              <label>
-                Dimanche
-                <input id="sunLunInput" type="text" placeholder="Dimanche midi">
-                <input id="sunDinInput" type="text" placeholder="Dimanche soir">
-              </label>
+        <label>
+          Dimanche
+          <input id="sunLunInput" type="text" placeholder="Dimanche midi">
+          <input id="sunDinInput" type="text" placeholder="Dimanche soir">
+        </label>
 
-                <div class="edit-actions">
-                    <button class="primary" id="saveBtn">Enregistrer</button>
-                    <button class="ghost" id="cancelBtn">Annuler</button>
-                </div>
+        <div class="edit-actions">
+          <button class="primary" id="saveBtn">Enregistrer</button>
+          <button class="ghost" id="cancelBtn">Annuler</button>
+        </div>
 
-            </div>
-            <div class="showMenu" id="showMenu">
-              <label>Lundi
-                <p id="monLunch">Menu lundi midi</p>
-                <p id="monDinner">Menu lundi soir</p>
-              </label>
-              <label>Mardi
-                <p id="tueLunch">Menu mardi midi</p>
-                <p id="tueDinner">Menu mardi soir</p>
-              </label>
-              <label>Mercredi
-                <p id="wedLunch">Menu mercredi midi</p>
-                <p id="wedDinner">Menu mercredi soir</p>
-              </label>
-              <label>Jeudi
-                <p id="thuLunch">Menu jeudi midi</p>
-                <p id="thuDinner">Menu jeudi soir</p>
-              </label>
-              <label>Vendredi
-                <p id="friLunch">Menu vendredi midi</p>
-                <p id="friDinner">Menu vendredi soir</p>
-              </label>
-              <label>Samedi
-                <p id="satLunch">Menu samedi midi</p>
-                <p id="satDinner">Menu samedi soir</p>
-              </label>
-              <label>Dimanche
-                <p id="sunLunch">Menu dimanche midi</p>
-                <p id="sunDinner">Menu dimanche soir</p>
-              </label>
-              <button id="editBtn">Éditer</button>
-            </div>           
-        </a>
-        <a class="card">
-            <h1>Liste de courses</h1>
-            <input id="taskInput" type="text" placeholder="Denrée">
-            <br>
-            <button id="addBtn">Ajouter</button>
-            <p id="counter">0 achat restant</p>
-            <div class="filters">
-                <button id="filterAll">Toutes</button>
-                <button id="filterTodo">Restantes</button>
-                <button id="filterDone">Achetées</button>
-            </div>
+      </div>
+            
+      <div class="showMenu" id="showMenu">
+      
+        <label>Lundi                
+          <p id="monLunch">Menu lundi midi</p>           
+          <p id="monDinner">Menu lundi soir</p>
+        </label>
 
-            <ul id="taskList">
-            </ul>
-        </a>
+        <label>Mardi
+          <p id="tueLunch">Menu mardi midi</p>
+          <p id="tueDinner">Menu mardi soir</p>
+        </label>
+
+        <label>Mercredi
+          <p id="wedLunch">Menu mercredi midi</p>
+          <p id="wedDinner">Menu mercredi soir</p>
+        </label>
+              
+        <label>Jeudi
+          <p id="thuLunch">Menu jeudi midi</p>
+          <p id="thuDinner">Menu jeudi soir</p>
+        </label>
+              
+        <label>Vendredi
+          <p id="friLunch">Menu vendredi midi</p>
+          <p id="friDinner">Menu vendredi soir</p>
+        </label>
+              
+        <label>Samedi
+          <p id="satLunch">Menu samedi midi</p>
+          <p id="satDinner">Menu samedi soir</p>
+        </label>
+              
+        <label>Dimanche
+          <p id="sunLunch">Menu dimanche midi</p>
+          <p id="sunDinner">Menu dimanche soir</p>
+        </label>
+              
+        <button id="editBtn">Éditer</button>            
+      </div>                   
     </div>
-    <script>
+        
+    <div class="card">            
+      <h1>Liste de courses</h1>            
+      <input id="taskInput" type="text" placeholder="Denrée">            
+      <br>            
+      <button id="addBtn">Ajouter</button>           
+      <p id="counter">0 achat restant</p>
+            
+      <div class="filters">                
+        <button id="filterAll">Toutes</button>                
+        <button id="filterTodo">Restantes</button>                
+        <button id="filterDone">Achetées</button>            
+      </div>
+            
+      <ul id="taskList">            
+      </ul>
+        
+    </div>    
+  </div>
+    
+  <script>
       /*_______________LISTE DE COURSES ____________________*/
             const input = document.getElementById("taskInput");
             const bouton = document.getElementById("addBtn");
