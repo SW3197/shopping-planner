@@ -15,6 +15,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
+      text-align: center;
     }
     .card {
       background: white;
@@ -26,10 +27,34 @@
       transition: transform 120ms ease, box-shadow 120ms ease;
       text-align: center;
     }
+    .showMenu{
+      background: white;
+      border-radius: 10px;
+      padding: 2px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+      text-align: center;
+    }
+    .editMenu{
+      background: white;
+      border-radius: 10px;
+      padding: 2px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+      text-align: center;
+    }
+    .hidden{
+      display: none;
+    }
     input{
         padding: 8px;
         width: 70%;
         margin-bottom: 10px;
+        align-items: center;
     }
     .edit{
       margin-top: 14px;
@@ -39,85 +64,471 @@
       display: none; /* caché par défaut */
       text-align: left;
     }
+    label{
+      display: block;
+      padding: 12px;
+      font-weight: 700;
+    }
+    label input{
+      display: block;
+      margin-top: 4px;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button{
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .primary{
+      background: #2d6cdf;
+      color: white;
+      flex: 1;
+    }
+    .ghost{
+      background: #e9e9e9;
+      flex: 1;
+    }
+    label p{
+      font-weight: 100;
+      font-size: small;
+    }
+    ul{
+      text-align: left;
+      margin-top: 15px;
+    }
+    #taskList{
+      list-style: none;
+      padding-left: 0;
+    }
+    .task{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      margin-top: 8px;
+      background: #f7f7f7;
+      border-radius: 6px;
+    }
+    .deleteBtn{
+      background-color: #e74c3c;
+      padding: 6px 10px;
+    }
+    .done span{
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .task span{
+      cursor: pointer;
+    }
+    #counter{
+      font-size: 14px;
+      opacity: 0.75;
+      margin-top: 10px;
+    }
+    .filters{
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .filters button.active{
+      background-color: #87d33f;
+      transform: scale(1.03);
+    }
+    .filters button{
+      background-color: #c5c0c0;
+    }
   </style>
 </head>
 <body>
     <div class="grid">
         <a class="card">
             <h1>Menus de la semaine</h1>
-            <label>
-              Lundi midi
-              <input id="menuLunMidi" type="text">
-            </label>
+            <div class="editMenu" id="editMenu">
+              <label>
+                Lundi
+                <input id="monLunInput" type="text" placeholder="Lundi midi">
+                <input id="monDinInput" type="text" placeholder="Lundi soir">
+              </label>
 
-            <label>
-              Lundi soir
-              <input id="menuLunSoir" type="text">
-            </label>
+              <label>
+                Mardi
+                <input id="tueLunInput" type="text" placeholder="Mardi midi">
+                <input id="tueDinInput" type="text" placeholder="Mardi soir">
+              </label>
 
-            <label>
-              Marid midi
-              <input id="menuMarMidi" type="text">
-            </label>
-            
-            <label>
-              Mardi soir
-              <input id="menuMarSoir" type="text">
-            </label>
+              <label>
+                Mercredi
+                <input id="wedLunInput" type="text" placeholder="Mercredi midi">
+                <input id="wedDinInput" type="text" placeholder="Mercredi soir">
+              </label>
 
-            <label>
-              Mercredi midi
-              <input id="menuMerMidi" type="text">
-            </label>
-            
-            <label>
-              Mercredi soir
-              <input id="menuMerSoir" type="text">
-            </label>
+              <label>
+                Jeudi
+                <input id="thuLunInput" type="text" placeholder="Jeudi midi">
+                <input id="thuDinInput" type="text" placeholder="Jeudi soir">
+              </label>
 
-            <label>
-              Jeudi midi
-              <input id="menuJeuMidi" type="text">
-            </label>
-            
-            <label>
-              Jeudi soir
-              <input id="menuJeuSoir" type="text">
-            </label>
+              <label>
+                Vendredi
+                <input id="friLunInput" type="text" placeholder="Vendredi midi">
+                <input id="friDinInput" type="text" placeholder="Vendredi soir">
+              </label>
 
-            <label>
-              Vendredi midi
-              <input id="menuVenMidi" type="text">
-            </label>
-            
-            <label>
-              Vendredi soir
-              <input id="menuVenSoir" type="text">
-            </label>
+              <label>
+                Samedi
+                <input id="satLunInput" type="text" placeholder="Samedi midi">
+                <input id="satDinInput" type="text" placeholder="Samedi soir">
+              </label>
 
-            <label>
-              Samedi midi
-              <input id="menuSamMidi" type="text">
-            </label>
-            
-            <label>
-              Samedi soir
-              <input id="menuSamSoir" type="text">
-            </label>
+              <label>
+                Dimanche
+                <input id="sunLunInput" type="text" placeholder="Dimanche midi">
+                <input id="sunDinInput" type="text" placeholder="Dimanche soir">
+              </label>
 
-            <label>
-              Dimanche midi
-              <input id="menuDimMidi" type="text">
-            </label>
-            
-            <label>
-              Dimanche soir
-              <input id="menuDimSoir" type="text">
-            </label>
+                <div class="edit-actions">
+                    <button class="primary" id="saveBtn">Enregistrer</button>
+                    <button class="ghost" id="cancelBtn">Annuler</button>
+                </div>
 
+            </div>
+            <div class="showMenu" id="showMenu">
+              <label>Lundi
+                <p id="monLunch">Menu lundi midi</p>
+                <p id="monDinner">Menu lundi soir</p>
+              </label>
+              <label>Mardi
+                <p id="tueLunch">Menu mardi midi</p>
+                <p id="tueDinner">Menu mardi soir</p>
+              </label>
+              <label>Mercredi
+                <p id="wedLunch">Menu mercredi midi</p>
+                <p id="wedDinner">Menu mercredi soir</p>
+              </label>
+              <label>Jeudi
+                <p id="thuLunch">Menu jeudi midi</p>
+                <p id="thuDinner">Menu jeudi soir</p>
+              </label>
+              <label>Vendredi
+                <p id="friLunch">Menu vendredi midi</p>
+                <p id="friDinner">Menu vendredi soir</p>
+              </label>
+              <label>Samedi
+                <p id="satLunch">Menu samedi midi</p>
+                <p id="satDinner">Menu samedi soir</p>
+              </label>
+              <label>Dimanche
+                <p id="sunLunch">Menu dimanche midi</p>
+                <p id="sunDinner">Menu dimanche soir</p>
+              </label>
+              <button id="editBtn">Éditer</button>
+            </div>           
         </a>
         <a class="card">
             <h1>Liste de courses</h1>
+            <input id="taskInput" type="text" placeholder="Denrée">
+            <br>
+            <button id="addBtn">Ajouter</button>
+            <p id="counter">0 achat restant</p>
+            <div class="filters">
+                <button id="filterAll">Toutes</button>
+                <button id="filterTodo">Restantes</button>
+                <button id="filterDone">Achetées</button>
+            </div>
+
+            <ul id="taskList">
+            </ul>
         </a>
     </div>
+    <script>
+      /*_______________LISTE DE COURSES ____________________*/
+            const input = document.getElementById("taskInput");
+            const bouton = document.getElementById("addBtn");
+            const liste = document.getElementById("taskList");
+            const counter = document.getElementById("counter");
+
+            const filterAll = document.getElementById("filterAll");
+            const filterTodo = document.getElementById("filterTodo");
+            const filterDone = document.getElementById("filterDone");
+
+            
+
+            let currentFilter = "all";
+
+
+
+            function setActiveFilterButton(){
+                filterAll.classList.toggle("active", currentFilter === "all");
+                filterTodo.classList.toggle("active", currentFilter === "todo");
+                filterDone.classList.toggle("active", currentFilter === "done");
+            }
+
+            function applyFilter(){
+                const items = liste.querySelectorAll("li");
+
+                items.forEach((li) => {
+                    const isDone = li.classList.contains("done");
+
+                    if (currentFilter === "all") li.style.display = "";
+                    if (currentFilter === "todo") li.style.display = isDone ? "none" : "";
+                    if (currentFilter === "done") li.style.display = isDone ? "" : "none";
+                });
+                setActiveFilterButton();
+            }
+
+            filterAll.addEventListener("click", function(){
+                currentFilter = "all";
+                applyFilter();
+            });
+
+            filterTodo.addEventListener("click", function(){
+                currentFilter = "todo";
+                applyFilter();
+            });
+
+            filterDone.addEventListener("click", function(){
+                currentFilter = "done";
+                applyFilter();
+            });
+
+            function updateCounter(){
+                const total = liste.querySelectorAll("li").length;
+                const done = liste.querySelectorAll("li.done").length;
+                const remaining = total - done;
+
+                counter.textContent = remaining + (remaining <= 1 ? " denrée restante" : " denrées restantes");
+            }
+
+            function saveTasks(){
+                const data = [];
+
+                const items = liste.querySelectorAll("li");
+                items.forEach((li) => {
+                    const text = li.querySelector("span").textContent;
+                    const done = li.classList.contains("done");
+                    data.push({ text, done })
+                });
+
+                localStorage.setItem("tasks", JSON.stringify(data));
+            }
+
+            function loadTasks(){
+                const raw = localStorage.getItem("tasks");
+                if (!raw) return;
+
+                const data = JSON.parse(raw);
+
+                data.forEach((t) => {
+                    createTaskElement(t.text, t.done);
+                });
+            }
+
+            function createTaskElement(text, done){
+                const item = document.createElement("li");
+                item.classList.add("task");
+                if (done) item.classList.add("done");
+
+                const span = document.createElement("span");
+                span.textContent = text;
+
+                span.addEventListener("click", function(){
+                    item.classList.toggle("done");
+                    updateCounter();
+                    saveTasks();
+                    applyFilter();
+                });
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "✖";
+                deleteBtn.classList.add("deleteBtn");
+
+                deleteBtn.addEventListener("click", function(){
+                    item.remove();
+                    updateCounter();
+                    saveTasks();
+                    applyFilter();
+                });
+
+                item.appendChild(span);
+                item.appendChild(deleteBtn);
+                liste.appendChild(item);
+            }
+
+            function ajouterTache() {
+                const texte = input.value.trim();
+                if (texte === "") return;
+
+                createTaskElement(texte, false);
+
+                input.value = "";
+                input.focus();
+
+                updateCounter();
+                saveTasks();
+                applyFilter();
+            }
+
+            bouton.addEventListener("click", ajouterTache);
+
+            input.addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    ajouterTache();
+                }
+            });
+
+            loadTasks();
+            updateCounter();
+            applyFilter();
+
+          
+
+          /*_________________MENUS DE LA SEMAINE____________________*/
+          const editMenu = document.getElementById("editMenu");
+          const showMenu = document.getElementById("showMenu");
+
+          const editBtn = document.getElementById("editBtn");
+          const saveBtn = document.getElementById("saveBtn");
+          const cancelBtn = document.getElementById("cancelBtn");
+
+          const monLunEl = document.getElementById("monLunch");
+          const monDinEl = document.getElementById("monDinner");
+          const tueLunEl = document.getElementById("tueLunch");
+          const tueDinEl = document.getElementById("tueDinner");
+          const wedLunEl = document.getElementById("wedLunch");
+          const wedDinEl = document.getElementById("wedDinner");
+          const thuLunEl = document.getElementById("thuLunch");
+          const thuDinEl = document.getElementById("thuDinner");
+          const friLunEl = document.getElementById("friLunch");
+          const friDinEl = document.getElementById("friDinner");
+          const satLunEl = document.getElementById("satLunch");
+          const satDinEl = document.getElementById("satDinner");
+          const sunLunEl = document.getElementById("sunLunch");
+          const sunDinEl = document.getElementById("sunDinner");
+
+          const editMonLun = document.getElementById("monLunInput");
+          const editMonDin = document.getElementById("monDinInput");
+          const editTueLun = document.getElementById("tueLunInput");
+          const editTueDin = document.getElementById("tueDinInput");
+          const editWedLun = document.getElementById("wedLunInput");
+          const editWedDin = document.getElementById("wedDinInput");
+          const editThuLun = document.getElementById("thuLunInput");
+          const editThuDin = document.getElementById("thuDinInput");
+          const editFriLun = document.getElementById("friLunInput");
+          const editFriDin = document.getElementById("friDinInput");
+          const editSatLun = document.getElementById("satLunInput");
+          const editSatDin = document.getElementById("satDinInput");
+          const editSunLun = document.getElementById("sunLunInput");
+          const editSunDin = document.getElementById("sunDinInput");
+
+          editMenu.classList.add("hidden");
+
+          function getMenuData(){
+            return{
+              monLun: monLunEl.textContent,
+              monDin: monDinEl.textContent,
+              tueLun: tueLunEl.textContent,
+              tueDin: tueDinEl.textContent,
+              wedLun: wedLunEl.textContent,
+              wedDin: wedDinEl.textContent,
+              thuLun: thuLunEl.textContent,
+              thuDin: thuDinEl.textContent,
+              friLun: friLunEl.textContent,
+              friDin: friDinEl.textContent,
+              satLun: satLunEl.textContent,
+              satDin: satDinEl.textContent,
+              sunLun: sunLunEl.textContent,
+              sunDin: sunDinEl.textContent
+            };
+          }
+
+          function setMenuData(data){
+            monLunEl.textContent = data.monLun;
+            monDinEl.textContent = data.monDin;
+            tueLunEl.textContent = data.tueLun;
+            tueDinEl.textContent = data.tueDin;
+            wedLunEl.textContent = data.wedLun;
+            wedDinEl.textContent = data.wedDin;
+            thuLunEl.textContent = data.thuLun;
+            thuDinEl.textContent = data.thuDin;
+            friLunEl.textContent = data.friLun;
+            friDinEl.textContent = data.friDin;
+            satLunEl.textContent = data.satLun;
+            satDinEl.textContent = data.satDin;
+            sunLunEl.textContent = data.sunLun;
+            sunDinEl.textContent = data.sunDin;
+          }
+
+          function saveMenu (){
+            const data = getMenuData();
+            localStorage.setItem("menu", JSON.stringify(data));
+          }
+
+          function loadMenu(){
+            const raw = localStorage.getItem("menu");
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            setMenuData(data);
+          }
+
+          function openEditMenu (){
+            const data = getMenuData();
+            editMonLun.value = data.monLun;
+            editMonDin.value = data.monDin;
+            editTueLun.value = data.tueLun;
+            editTueDin.value = data.tueDin;
+            editWedLun.value = data.wedLun;
+            editWedDin.value = data.wedDin;
+            editThuLun.value = data.thuLun;
+            editThuDin.value = data.thuDin;
+            editFriLun.value = data.friLun;
+            editFriDin.value = data.friDin;
+            editSatLun.value = data.satLun;
+            editSatDin.value = data.satDin;
+            editSunLun.value = data.sunLun;
+            editSunDin.value = data.sunDin;
+            editMenu.classList.remove("hidden");
+            showMenu.classList.add("hidden");
+          }
+
+          function closeEditMenu(){
+            editMenu.classList.add("hidden");
+            showMenu.classList.remove("hidden");
+          }
+
+          editBtn.addEventListener("click", function(){
+            openEditMenu();
+          });          
+
+          cancelBtn.addEventListener("click", function(){
+            closeEditMenu();
+          });
+
+          saveBtn.addEventListener("click", function(){
+            const monLun = editMonLun.value.trim();
+            const monDin = editMonDin.value.trim();
+            const tueLun = editTueLun.value.trim();
+            const tueDin = editTueDin.value.trim();
+            const wedLun = editWedLun.value.trim();
+            const wedDin = editWedDin.value.trim();
+            const thuLun = editThuLun.value.trim();
+            const thuDin = editThuDin.value.trim();
+            const friLun = editFriLun.value.trim();
+            const friDin = editFriDin.value.trim();
+            const satLun = editSatLun.value.trim();
+            const satDin = editSatDin.value.trim();
+            const sunLun = editSunLun.value.trim();
+            const sunDin = editSunDin.value.trim();
+
+            setMenuData({monLun, monDin, tueLun, tueDin, wedLun, wedDin, thuLun, thuDin, friLun, friDin, satLun, satDin, sunLun, sunDin});
+            saveMenu();
+            closeEditMenu();
+          });
+
+          loadMenu();
+        </script>
 </body>
