@@ -135,8 +135,14 @@
       background-color: #c5c0c0;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+  <div class="card">
+    <input id="emailInput" type="text" placeholder="Adresse mail">
+    <button class="primary" id="loginBtn">Envoyer un lien</button>
+    <a id="authStatus"></a>
+  </div>
   <div class="grid">
     <div class="card">
       <h1>Menus de la semaine</h1>
@@ -251,6 +257,44 @@
   </div>
     
   <script>
+    const SUPABASE_URL = "TON_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "TON_ANON_PUBLIC_KEY";
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const emailInput = document.getElementById("emailInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const authStatus = document.getElementById("authStatus");
+
+    async function refreshAuthStatus() {
+      const { data } = await supabaseClient.auth.getSession();
+      const session = data.session;
+      authStatus.textContent = session
+        ? "Connecté : " + session.user.email
+        : "Non connecté";
+    }
+
+    loginBtn.addEventListener("click", async function () {
+      const email = emailInput.value.trim();
+        if (!email) return;
+
+      authStatus.textContent = "Envoi du lien…";
+
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: "https://sw3197.github.io/shopping-planner/"
+        }
+      });
+
+      authStatus.textContent = error
+        ? "Erreur : " + error.message
+        : "Lien envoyé. Vérifie tes emails.";
+    });
+
+  refreshAuthStatus();
+  supabaseClient.auth.onAuthStateChange(() => refreshAuthStatus());
+
       /*_______________LISTE DE COURSES ____________________*/
             const input = document.getElementById("taskInput");
             const bouton = document.getElementById("addBtn");
@@ -535,5 +579,7 @@
           });
 
           loadMenu();
+
+          /* BOUTON SUPPRIMER TOUTE LA SEMAINE ?? */
         </script>
 </body>
